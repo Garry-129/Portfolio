@@ -1,0 +1,111 @@
+.experience {
+  background: white;
+}
+
+.experience-timeline {
+  position: relative;
+  padding: 20px 0;
+}
+
+.experience-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+}
+
+.experience-item {
+  margin-bottom: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.experience-item:nth-child(even) {
+  direction: rtl;
+}
+
+.experience-item:nth-child(even) .exp-content {
+  direction: ltr;
+}
+
+.exp-date {
+  text-align: right;
+  font-weight: bold;
+  color: #667eea;
+  font-size: 1rem;
+}
+
+.exp-content {
+  background: #f5f5f5;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.exp-content::after {
+  content: '';
+  position: absolute;
+  right: -15px;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border: 3px solid #667eea;
+  border-radius: 50%;
+}
+
+.experience-item:nth-child(even) .exp-content::after {
+  left: -15px;
+  right: auto;
+}
+
+.exp-content h3 {
+  color: #667eea;
+  margin-bottom: 5px;
+  font-size: 1.2rem;
+}
+
+.exp-company {
+  color: #999;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.exp-description {
+  color: #666;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 768px) {
+  .experience-timeline::before {
+    left: 20px;
+  }
+
+  .experience-item {
+    grid-template-columns: 1fr;
+    direction: ltr !important;
+    gap: 0;
+    margin-left: 50px;
+  }
+
+  .experience-item:nth-child(even) {
+    direction: ltr;
+  }
+
+  .exp-date {
+    text-align: left;
+    margin-bottom: 10px;
+  }
+
+  .exp-content::after {
+    left: -35px !important;
+    right: auto !important;
+  }
+}
